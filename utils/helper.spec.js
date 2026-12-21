@@ -31,7 +31,7 @@ async function getApiBaseUrl() {
     }
     return apiUrl;
 }
-async function createEntity(    userData, accessToken, module, { request }) {
+async function createEntity(userData, accessToken, module, { request }) {
     const apiUrl = await getApiBaseUrl();
     const headers = {
         'Content-Type': 'application/json',

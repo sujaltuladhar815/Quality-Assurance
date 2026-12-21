@@ -3,7 +3,7 @@ import { LoginPage } from '../page-object/login.po.js';
 const testData = require('../fixtures/login.fixtures.json');
 import { ContactPage } from '../page-object/contact.po.js';
 const contactTestData = require('../fixtures/contact.fixtures.json');
-const { authenticateUser, createEntity, getEntity } = require('../utils/helper.spec.js');
+const { authenticateUser, createEntity, getEntity, deleteEntity } = require('../utils/helper.spec.js');
 
 test.beforeEach(async ({ page }) => {
     const login = new LoginPage(page);
@@ -46,11 +46,15 @@ test.describe('Contact testcases', () => {
             contactData.postal,
             contactData.country
         );
+        const id = await getEntity(accessToken, '/contacts', '200', { request });
+
+
+        await deleteEntity(accessToken, `/contacts/${id}`, { request });
 
     });
 
 
-    test('Contact Edit Test', async ({ page, request }) => {
+    test.only('Contact Edit Test', async ({ page, request }) => {
         const Data = {
             firstName: "Yachu",
             lastName: "Maharjan",
@@ -81,20 +85,23 @@ test.describe('Contact testcases', () => {
             Data.firstName,
             contactTestData.editContact.lastName
         );
+        const id = await getEntity(accessToken, '/contacts', '200', { request });
+
+        await deleteEntity(accessToken, `/contacts/${id}`, { request });
     });
 
-    test.only('Contact Delete Test', async ({ page, request }) => {
+    test('Contact Delete Test', async ({ page, request }) => {
         const Data = {
-            "firstName": "Rajan",
-            "lastName": "Dongol",
-            "dob": "2004-01-01",
-            "email": "rajan@gmail.com",
-            "phone": "9876512345",
-            "address": "Kathmandu",
-            "city": "Kathmandu",
-            "state": "Bagmati",
-            "postal": "12345",
-            "country": "Nepal"
+            firstName: "Yachu",
+            lastName: "Maharjan",
+            dob: "2004-01-01",
+            email: "yachu@gmail.com",
+            phone: "9876512345",
+            address: "Kathmandu",
+            city: "Kathmandu",
+            state: "Bagmati",
+            postal: "12345",
+            country: "Nepal"
         };
 
         const contact = new ContactPage(page);

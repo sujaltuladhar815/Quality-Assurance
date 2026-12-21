@@ -27,7 +27,7 @@ exports.ContactPage = class ContactPage {
         this.savedCountry = '//span[@id="country"]';
         this.viewCreatedContact = '//th[contains(text(),"Name")]//following::td[2]';
         this.editContact = '//button[@id="edit-contact"]';
-        this.deleteContact = '#delete';
+        this.delContact = '#delete';
     }
 
     async contactAdd(firstName, lastName, dateOfBirth, email, phone, address, city, state, postal, country) {
@@ -94,6 +94,6 @@ exports.ContactPage = class ContactPage {
             console.log(`Dialog message: ${dialog.message()}`);
             await dialog.accept();
         });
-        await this.page.locator(this.deleteContact).click();
+        await this.page.locator(this.delContact).click();
     }
 }
