@@ -50,11 +50,11 @@ test.describe('Contact testcases', () => {
     });
 
 
-    test.only('Contact Edit Test', async ({ page, request }) => {
+    test('Contact Edit Test', async ({ page, request }) => {
         const Data = {
             firstName: "Yachu",
             lastName: "Maharjan",
-            dateOfBirth: "2004-01-01",
+            dob: "2004-01-01",
             email: "yachu@gmail.com",
             phone: "9876512345",
             address: "Kathmandu",
@@ -73,7 +73,7 @@ test.describe('Contact testcases', () => {
         await contact.viewContact(Data.firstName, Data.lastName);
 
         await contact.contactEdit({
-            firstName: Data.firstName,
+            ...Data,
             lastName: contactTestData.editContact.lastName
         });
 
@@ -81,5 +81,30 @@ test.describe('Contact testcases', () => {
             Data.firstName,
             contactTestData.editContact.lastName
         );
+    });
+
+    test.only('Contact Delete Test', async ({ page, request }) => {
+        const Data = {
+            firstName: "Rajan",
+            lastName: "Dongol",
+            dob: "2004-01-01",
+            email: "rajan@gmail.com",
+            phone: "9876512345",
+            address: "Kathmandu",
+            city: "Kathmandu",
+            state: "Bagmati",
+            postal: "12345",
+            country: "Nepal"
+        };
+
+        const contact = new ContactPage(page);
+
+        const accessToken = await authenticateUser(testData.validUser.Email, testData.validUser.Password, { request });
+        await createEntity(Data, accessToken, '/contacts', { request });
+        await page.reload();
+
+        await contact.viewContact(Data.firstName, Data.lastName);
+
+        await contact.deleteContact();
     });
 });
