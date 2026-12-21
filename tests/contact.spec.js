@@ -3,7 +3,7 @@ import { LoginPage } from '../page-object/login.po.js';
 const testData = require('../fixtures/login.fixtures.json');
 import { ContactPage } from '../page-object/contact.po.js';
 const contactTestData = require('../fixtures/contact.fixtures.json');
-const { authenticateUser, createEntity } = require('../utils/helper.spec.js');
+const { authenticateUser, createEntity, getEntity } = require('../utils/helper.spec.js');
 
 test.beforeEach(async ({ page }) => {
     const login = new LoginPage(page);
@@ -85,16 +85,16 @@ test.describe('Contact testcases', () => {
 
     test.only('Contact Delete Test', async ({ page, request }) => {
         const Data = {
-            firstName: "Rajan",
-            lastName: "Dongol",
-            dob: "2004-01-01",
-            email: "rajan@gmail.com",
-            phone: "9876512345",
-            address: "Kathmandu",
-            city: "Kathmandu",
-            state: "Bagmati",
-            postal: "12345",
-            country: "Nepal"
+            "firstName": "Rajan",
+            "lastName": "Dongol",
+            "dob": "2004-01-01",
+            "email": "rajan@gmail.com",
+            "phone": "9876512345",
+            "address": "Kathmandu",
+            "city": "Kathmandu",
+            "state": "Bagmati",
+            "postal": "12345",
+            "country": "Nepal"
         };
 
         const contact = new ContactPage(page);
@@ -104,6 +104,7 @@ test.describe('Contact testcases', () => {
         await page.reload();
 
         await contact.viewContact(Data.firstName, Data.lastName);
+        const id = await getEntity(accessToken, '/contacts', '200', { request });
 
         await contact.deleteContact();
     });

@@ -88,9 +88,24 @@ async function getEntity(accessToken, module, status, { request }) {
     }
 }
 
+async function deleteEntity(accessToken,module,{request}){
+    const apiURL = await getApiBaseUrl();
+    const headers = {
+        'Content-Type': 'application/json',
+        'Accept' : 'application/json',
+        'authorization' : "Bearer "+accessToken,
+    };
+    const response = await request.delete(apiURL + module, {
+        headers,
+    });
+    const statusCode = response.status();
+    expect(statusCode).toBe(200);
+}
+
 module.exports = {
     authenticateUser,
     createEntity,
     validateEntity,
     getEntity,
+    deleteEntity,
 };
