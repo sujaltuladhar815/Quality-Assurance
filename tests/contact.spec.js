@@ -54,7 +54,7 @@ test.describe('Contact testcases', () => {
     });
 
 
-    test.only('Contact Edit Test', async ({ page, request }) => {
+    test('Contact Edit Test', async ({ page, request }) => {
         const Data = {
             firstName: "Yachu",
             lastName: "Maharjan",
