@@ -1,0 +1,8 @@
+introduction of qa and project
+kun kun type ko test
+kun assertion ra annotation
+locator haru
+playwright ko default ki cssselector
+problems haru k k aayo 
+manual testing ma kk garyo 
+automate garesi k sajilo bhayo 
