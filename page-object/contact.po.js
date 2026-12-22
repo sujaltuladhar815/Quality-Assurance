@@ -68,16 +68,18 @@ exports.ContactPage = class ContactPage {
 
     async contactEdit(contactData) {
         await this.page.locator(this.editContact).click();
+        // wait for the form to load, otherwise it overwrites what we type
+        await expect(this.page.locator(this.firstName)).toHaveValue(contactData.firstName);
         await this.page.locator(this.firstName).fill(contactData.firstName);
         await this.page.locator(this.lastName).clear();
         await this.page.locator(this.lastName).fill(contactData.lastName);
-        await this.page.getByRole('textbox', { name: 'Date of Birth:' }).fill(contactData.dob);
+        await this.page.getByRole('textbox', { name: 'Date of Birth:' }).fill(contactData.birthdate);
         await this.page.locator(this.email).fill(contactData.email);
         await this.page.locator(this.phone).fill(contactData.phone);
-        await this.page.getByRole('textbox', { name: 'Street Address 1:' }).fill(contactData.address);
+        await this.page.getByRole('textbox', { name: 'Street Address 1:' }).fill(contactData.street1);
         await this.page.getByRole('textbox', { name: 'City:' }).fill(contactData.city);
-        await this.page.getByRole('textbox', { name: 'State or Province:' }).fill(contactData.state);
-        await this.page.getByRole('textbox', { name: 'Postal Code:' }).fill(contactData.postal);
+        await this.page.getByRole('textbox', { name: 'State or Province:' }).fill(contactData.stateProvince);
+        await this.page.getByRole('textbox', { name: 'Postal Code:' }).fill(contactData.postalCode);
         await this.page.getByRole('textbox', { name: 'Country:' }).fill(contactData.country);
         await this.page.locator(this.Save).click();
         await expect(this.page.getByRole('heading', { name: 'Contact Details' })).toBeVisible();
@@ -89,11 +91,12 @@ exports.ContactPage = class ContactPage {
     }
 
     async deleteContact() {
-        await this.page.waitForTimeout(1000);
+        await expect(this.page.locator(this.savedFirstName)).not.toBeEmpty();
         this.page.once('dialog', async dialog => {
             console.log(`Dialog message: ${dialog.message()}`);
             await dialog.accept();
         });
         await this.page.locator(this.delContact).click();
+        await expect(this.page.getByRole('heading', { name: 'Contact List' })).toBeVisible();
     }
 }

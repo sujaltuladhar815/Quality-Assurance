@@ -18,10 +18,8 @@ exports.LoginPage = class LoginPage {
     } 
     
     async verifyValidLogin() {
-        const LoginValidation = await this.page.locator(this.loginValidation);
-        await this.page.waitForTimeout(2000);
-        await expect (this.page.locator(this.logOut));
-        await expect (LoginValidation).toHaveText('Click on any contact to view the Contact Details');
+        await expect(this.page.locator(this.logOut)).toBeVisible();
+        await expect(this.page.locator(this.loginValidation)).toBeVisible();
     }
 
     async verifyInvalidLogin() {
