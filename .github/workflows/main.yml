@@ -5,7 +5,7 @@ on:
   pull_request:
     branches: [ main ]
   schedule:
-    - cron: '30 1 * * 1-5' # Runs every day at midnight
+    - cron: '12 2 * * *' # Runs every day at midnight
   workflow_dispatch:
 
 jobs:
